@@ -1,0 +1,28 @@
+<section class="guarantee-section reveal-section">
+  <div class="guarantee-inner">
+    <div class="guarantee-icon" data-anim="zoom-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="60" height="60">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
+    <div class="guarantee-text" data-anim="slide-right">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+      <a href="{{ section.settings.cta_link }}" class="btn btn-outline-white">{{ section.settings.cta_text }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee Banner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "100 day free returns, shop risk free" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Try any product for 100 days; if it's not a fit, return it for a full refund, no hoops, no hassle." },
+    { "type": "text", "id": "cta_text", "label": "Button Text", "default": "BUY WITH CONFIDENCE" },
+    { "type": "url", "id": "cta_link", "label": "Button Link" }
+  ],
+  "presets": [{ "name": "Guarantee Banner" }]
+}
+{% endschema %}

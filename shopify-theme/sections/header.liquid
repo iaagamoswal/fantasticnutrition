@@ -1,0 +1,67 @@
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="logo">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 60 }}" alt="{{ shop.name }}">
+      {%- else -%}
+        <img src="{{ 'Group_2038.png' | asset_url }}" alt="{{ shop.name }}">
+      {%- endif -%}
+      <span class="logo-text">Fantastic<br><strong>Nutrition</strong></span>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{{ routes.root_url }}collections/all" class="nav-link">Shop</a>
+      <a href="{{ routes.root_url }}products/whey-fantastic" class="nav-link">Whey Protein</a>
+      <a href="{{ routes.root_url }}products/collagen-fantastic" class="nav-link">Collagen Peptides</a>
+      <a href="{{ routes.root_url }}products/creatine-fantastic" class="nav-link">Creatine + myHMB</a>
+      <a href="{{ routes.root_url }}products/workout-fantastic" class="nav-link">Pre-Workout</a>
+      <a href="{{ routes.root_url }}pages/faqs" class="nav-link">FAQs</a>
+      <a href="{{ routes.root_url }}pages/about" class="nav-link">More</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" class="icon-btn" aria-label="Search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </a>
+      <a href="{{ routes.account_url }}" class="icon-btn" aria-label="Account">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <a href="{{ routes.cart_url }}" class="icon-btn cart-btn" aria-label="Cart">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-count">{{ cart.item_count }}</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-links">
+    <a href="{{ routes.root_url }}collections/all">Shop</a>
+    <a href="{{ routes.root_url }}products/whey-fantastic">Whey Protein</a>
+    <a href="{{ routes.root_url }}products/collagen-fantastic">Collagen Peptides</a>
+    <a href="{{ routes.root_url }}products/creatine-fantastic">Creatine + myHMB</a>
+    <a href="{{ routes.root_url }}products/workout-fantastic">Pre-Workout</a>
+    <a href="{{ routes.root_url }}pages/faqs">FAQs</a>
+    <a href="{{ routes.root_url }}pages/about">More / About</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo Image" }
+  ]
+}
+{% endschema %}

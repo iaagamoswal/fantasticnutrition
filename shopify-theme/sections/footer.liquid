@@ -1,0 +1,54 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand" data-anim="rise">
+        <div class="logo">
+          <img src="{{ 'Group_2038.png' | asset_url }}" alt="{{ shop.name }}">
+          <span class="logo-text">Fantastic<br><strong>Nutrition</strong></span>
+        </div>
+        <p>{{ section.settings.address }}</p>
+      </div>
+      <div class="footer-col" data-anim="rise">
+        <h4>Contact Us</h4>
+        <a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a>
+        <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+      </div>
+      <div class="footer-col" data-anim="rise">
+        <h4>Quick Links</h4>
+        <a href="{{ routes.root_url }}collections/all">Shop All</a>
+        <a href="{{ routes.root_url }}products/whey-fantastic">Whey Protein</a>
+        <a href="{{ routes.root_url }}products/collagen-fantastic">Collagen Peptides</a>
+        <a href="{{ routes.root_url }}products/creatine-fantastic">Creatine + myHMB</a>
+        <a href="tel:{{ section.settings.phone }}">Need Help {{ section.settings.phone }}</a>
+      </div>
+      <div class="footer-col" data-anim="rise">
+        <h4>Info</h4>
+        <a href="{{ routes.root_url }}collections/all">Shop</a>
+        <a href="{{ routes.root_url }}pages/about">About Us</a>
+        <a href="{{ routes.root_url }}pages/faqs">FAQs</a>
+        <a href="{{ routes.root_url }}pages/guarantee">Our Guarantee</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="{{ routes.root_url }}products/whey-fantastic">Whey Fantastic</a>
+        <a href="{{ routes.root_url }}products/collagen-fantastic">Collagen Fantastic</a>
+        <a href="{{ routes.root_url }}products/creatine-fantastic">Creatine Fantastic</a>
+        <a href="{{ routes.root_url }}blogs/news" style="color:#e67e22;">Health & Fitness Blog</a>
+        <a href="{{ routes.root_url }}collections/all">Recipes</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "address", "label": "Address", "default": "Bozeman, MT, 59718" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "866-928-8678" },
+    { "type": "text", "id": "email", "label": "Email", "default": "CS@fantasticnutrition.com" }
+  ]
+}
+{% endschema %}

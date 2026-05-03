@@ -1,0 +1,64 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Fantastic Nutrition",
+    "theme_author": "Fantastic Nutrition",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://fantasticnutrition.com",
+    "theme_support_url": "https://fantasticnutrition.com"
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (32x32 PNG)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo Image"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_primary", "label": "Primary Green", "default": "#4caf50" },
+      { "type": "color", "id": "color_dark", "label": "Dark Background", "default": "#0a0f0d" },
+      { "type": "color", "id": "color_text", "label": "Body Text", "default": "#e8f5e9" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "options": [
+          { "value": "Montserrat", "label": "Montserrat" },
+          { "value": "Inter", "label": "Inter" }
+        ],
+        "default": "Montserrat"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube URL" }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      { "type": "text", "id": "footer_phone", "label": "Phone", "default": "866-928-8678" },
+      { "type": "text", "id": "footer_email", "label": "Email", "default": "CS@fantasticnutrition.com" }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+<section class="stats-section reveal-section" data-anim="zoom-in">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal-up">
+        <div class="stat-num" data-target="{{ section.settings.stat1_value }}">0</div>
+        <div class="stat-label">{{ section.settings.stat1_label }}</div>
+      </div>
+      <div class="stat-item reveal-up delay-1">
+        <div class="stat-num" data-target="{{ section.settings.stat2_value }}" data-decimal="1">0</div>
+        <div class="stat-label">{{ section.settings.stat2_label }}</div>
+      </div>
+      <div class="stat-item reveal-up delay-2">
+        <div class="stat-num" data-target="{{ section.settings.stat3_value }}">0</div>
+        <div class="stat-label">{{ section.settings.stat3_label }}</div>
+      </div>
+      <div class="stat-item reveal-up delay-3">
+        <div class="stat-num">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          </svg>
+        </div>
+        <div class="stat-label">{{ section.settings.stat4_label }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats Counter",
+  "settings": [
+    { "type": "text", "id": "stat1_value", "label": "Stat 1 Value", "default": "2500" },
+    { "type": "text", "id": "stat1_label", "label": "Stat 1 Label", "default": "Happy Customers" },
+    { "type": "text", "id": "stat2_value", "label": "Stat 2 Value", "default": "4.8" },
+    { "type": "text", "id": "stat2_label", "label": "Stat 2 Label", "default": "Average Rating" },
+    { "type": "text", "id": "stat3_value", "label": "Stat 3 Value", "default": "100" },
+    { "type": "text", "id": "stat3_label", "label": "Stat 3 Label", "default": "Day Guarantee" },
+    { "type": "text", "id": "stat4_label", "label": "Stat 4 Label", "default": "Artificial Additives" }
+  ],
+  "presets": [{ "name": "Stats Counter" }]
+}
+{% endschema %}

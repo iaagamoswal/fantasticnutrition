@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} | {{ shop.name }}</title>
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
+  {%- endif -%}
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Shopify required tags -->
+  {{ content_for_header }}
+
+  <!-- Theme CSS -->
+  {{ 'style.css' | asset_url | stylesheet_tag }}
+  {{ 'mobile.css' | asset_url | stylesheet_tag }}
+  {{ 'pages.css' | asset_url | stylesheet_tag }}
+</head>
+
+<body class="{% if template == 'index' %}page-home{% else %}page-{{ template }}{% endif %}">
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  {% section 'announcement-bar' %}
+
+  <!-- HEADER -->
+  {% section 'header' %}
+
+  <!-- MAIN CONTENT -->
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  <!-- FOOTER -->
+  {% section 'footer' %}
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- Theme JS -->
+  <script src="{{ 'main.js' | asset_url }}" defer></script>
+  <script src="{{ 'pages.js' | asset_url }}" defer></script>
+</body>
+</html>

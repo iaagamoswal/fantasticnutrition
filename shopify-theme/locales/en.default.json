@@ -1,0 +1,26 @@
+{
+  "en": {
+    "general": {
+      "password_page": {
+        "coming_soon": "Coming soon",
+        "enter_password": "Enter password"
+      }
+    },
+    "products": {
+      "product": {
+        "add_to_cart": "Add to Cart",
+        "sold_out": "Sold Out",
+        "unavailable": "Unavailable",
+        "from_text": "From"
+      }
+    },
+    "cart": {
+      "general": {
+        "title": "Your Cart",
+        "empty": "Your cart is empty",
+        "subtotal": "Subtotal",
+        "checkout": "Checkout"
+      }
+    }
+  }
+}

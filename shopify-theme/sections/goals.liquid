@@ -1,0 +1,47 @@
+<section class="goals-section reveal-section">
+  <div class="container">
+    <h2 class="reveal-up">{{ section.settings.heading }}</h2>
+    <div class="goals-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link }}" class="goal-card reveal-up delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.label }}">
+          {%- else -%}
+            <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.label }}">
+          {%- endif -%}
+          <div class="goal-overlay"><span>{{ block.settings.label }}</span></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Goal",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by goal" }
+  ],
+  "blocks": [
+    {
+      "type": "goal",
+      "name": "Goal Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Asset filename (fallback)", "default": "AdobeStock_1069908951.jpg" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Build Muscle" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Shop by Goal",
+    "blocks": [
+      { "type": "goal", "settings": { "image_asset": "AdobeStock_1069908951.jpg", "label": "Build Muscle" } },
+      { "type": "goal", "settings": { "image_asset": "AdobeStock_237225886.jpg", "label": "Lose Weight" } },
+      { "type": "goal", "settings": { "image_asset": "AdobeStock_530396721.jpg", "label": "Stay Active" } },
+      { "type": "goal", "settings": { "image_asset": "SCENE_1_-_KITCHEN_WOMAN.jpg", "label": "Daily Wellness" } }
+    ]
+  }]
+}
+{% endschema %}

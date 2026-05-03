@@ -1,0 +1,114 @@
+<div class="page-overlay-backdrop" id="pageBackdrop"></div>
+
+<div class="pdp-wrapper">
+  <div class="container">
+    <div class="pdp-layout">
+
+      <!-- LEFT: Images -->
+      <div class="pdp-left">
+        <div class="pdp-main-photo">
+          <img id="pdpMainImg"
+            src="{{ product.featured_image | image_url: width: 700 }}"
+            alt="{{ product.featured_image.alt | escape }}">
+        </div>
+        <div class="pdp-thumb-row">
+          {%- for image in product.images limit: 4 -%}
+            <img
+              src="{{ image | image_url: width: 160 }}"
+              alt="{{ image.alt | escape }}"
+              onclick="document.getElementById('pdpMainImg').src='{{ image | image_url: width: 700 }}'">
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- RIGHT: Product Info -->
+      <div class="pdp-right">
+        <div class="pdp-brand">{{ shop.name }}</div>
+        <h1 class="pdp-h1">{{ product.title }}</h1>
+        <div class="pdp-stars-row">
+          <span>{{ product.metafields.reviews.rating | default: '4.8' }} &bull; {{ product.metafields.reviews.rating_count | default: '0' }} reviews</span>
+        </div>
+
+        {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate' -%}
+          <!-- Price -->
+          <div class="pdp-price-bar">
+            <span class="pdp-np">{{ product.selected_or_first_available_variant.price | money }}</span>
+            {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+              <span class="pdp-op">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+              {%- assign savings = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price -%}
+              {%- assign pct = savings | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price -%}
+              <span class="save-tag">SAVE {{ pct }}%</span>
+            {%- endif -%}
+          </div>
+
+          <p class="pdp-desc">{{ product.description }}</p>
+
+          <!-- Variant Selectors -->
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="pdp-opt-group">
+                <label>{{ option.name }}</label>
+                <div class="pill-row">
+                  {%- for value in option.values -%}
+                    <button type="button" class="pill{% if option.selected_value == value %} active{% endif %}"
+                      data-option-index="{{ forloop.parentloop.index0 }}"
+                      data-value="{{ value }}">{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <input type="hidden" name="id" id="ProductVariantId" value="{{ product.selected_or_first_available_variant.id }}">
+
+          <!-- Subscribe & Save Box -->
+          <div class="pdp-sub-box">
+            <div class="sub-opt active">
+              <div class="sub-dot"></div>
+              <div><strong>Subscribe &amp; Save 10%</strong><span>Cancel anytime</span></div>
+            </div>
+            <div class="sub-opt">
+              <div class="sub-dot"></div>
+              <div><strong>One-Time Purchase</strong><span>{{ product.selected_or_first_available_variant.price | money }}</span></div>
+            </div>
+          </div>
+
+          <button type="submit" name="add" class="btn btn-primary btn-full btn-cart"
+            {%- if product.selected_or_first_available_variant.available == false -%} disabled{%- endif -%}>
+            {%- if product.selected_or_first_available_variant.available -%}
+              Add to Cart &bull; {{ product.selected_or_first_available_variant.price | money }}
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+
+        {%- endform -%}
+
+        <div class="pdp-trust">
+          <span>&#10003; 100-Day Guarantee</span>
+          <span>&#10003; Free US Shipping $50+</span>
+          <span>&#10003; No Artificial Ingredients</span>
+        </div>
+
+        <!-- Key Facts Bar -->
+        {%- if product.metafields.custom.facts != blank -%}
+          <div class="pdp-facts">{{ product.metafields.custom.facts }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Press Logos -->
+    {% render 'press-logos' %}
+  </div>
+</div>
+
+<!-- Variant picker JS -->
+<script>
+  document.querySelectorAll('.pill[data-option-index]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = this.dataset.optionIndex;
+      document.querySelectorAll('.pill[data-option-index="' + idx + '"]').forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+</script>

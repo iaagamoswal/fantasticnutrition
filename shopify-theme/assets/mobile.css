@@ -1,0 +1,549 @@
+﻿/* ================================================================
+   FANTASTIC NUTRITION â€” MOBILE-FIRST CSS
+   ================================================================ */
+
+/* â”€â”€ BASE RESETS FOR MOBILE â”€â”€ */
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+
+body { -webkit-tap-highlight-color: transparent; }
+
+/* â”€â”€ CONTAINER â”€â”€ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;   /* mobile */
+}
+
+/* â”€â”€ HEADER â”€â”€ */
+.header-inner {
+  height: 60px;
+  padding: 0 16px;
+  gap: 12px;
+}
+.main-nav { display: none; }
+.hamburger { display: flex; }
+.mobile-nav { top: 98px; }  /* announcement(38) + header(60) */
+
+@media (min-width: 768px) {
+  .container { padding: 0 24px; }
+  .header-inner { height: 72px; padding: 0 40px; }
+  .main-nav { display: flex; }
+  .hamburger { display: none; }
+  .mobile-nav { top: 110px; }
+}
+
+/* â”€â”€ ANNOUNCEMENT BAR â”€â”€ */
+.announcement-bar { height: 38px; }
+.announcement-track span { font-size: 12px; }
+
+/* â”€â”€ HERO â”€â”€ */
+.hero { min-height: 100svh; }
+
+.hero-content {
+  padding: 90px 16px 60px;
+}
+
+.hero-title { font-size: clamp(1.9rem, 8vw, 4.5rem); }
+.hero-sub   { font-size: 15px; }
+
+.hero-btns {
+  flex-direction: column;
+  gap: 12px;
+}
+.hero-btns .btn { width: 100%; justify-content: center; }
+
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 60%, rgba(255,255,255,0.2) 100%);
+}
+
+@media (min-width: 640px) {
+  .hero-content { padding: 100px 24px 80px; }
+  .hero-btns { flex-direction: row; }
+  .hero-btns .btn { width: auto; }
+  .hero-overlay {
+    background: linear-gradient(90deg, rgba(255,255,255,0.92) 40%, rgba(255,255,255,0) 100%);
+  }
+}
+
+/* â”€â”€ SAVE BADGE â”€â”€ */
+.save-badge {
+  width: 60px; height: 60px;
+  font-size: 10px;
+  bottom: 80px; left: 14px;
+}
+
+/* â”€â”€ PRESS SECTION â”€â”€ */
+.press-section { padding: 32px 0; }
+.press-logos-svg svg { transform: scale(0.82); transform-origin: center; }
+
+/* prevent ugly clip on small screens */
+.press-logos {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.press-logos::-webkit-scrollbar { display: none; }
+
+/* â”€â”€ STATS â”€â”€ */
+.stats-section { padding: 60px 0; }
+.stats-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+.stat-num { font-size: 2.8rem; }
+
+@media (min-width: 768px) {
+  .stats-section { padding: 90px 0; }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  .stat-num { font-size: 3.8rem; }
+}
+
+/* â”€â”€ PRODUCTS â”€â”€ */
+.products-section { padding: 64px 0; }
+.section-header { margin-bottom: 40px; }
+.section-header h2 { font-size: clamp(1.6rem, 6vw, 3rem); }
+
+.products-grid {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 480px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .products-section { padding: 110px 0; }
+  .products-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+}
+
+/* Product card touch-friendly */
+.product-info { padding: 18px; }
+
+/* â”€â”€ GOALS â”€â”€ */
+.goals-section { padding: 64px 0; }
+.goals-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.goal-card { aspect-ratio: 3/4; }
+
+/* Always show overlay on touch devices */
+@media (hover: none) {
+  .goal-overlay { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .goals-section { padding: 100px 0; }
+  .goals-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+}
+
+/* â”€â”€ WHY SECTION â”€â”€ */
+.why-section { padding: 64px 0; }
+.why-grid {
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+.why-floating-badge {
+  position: relative;
+  bottom: auto; right: auto;
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .why-section { padding: 110px 0; }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+  .why-floating-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    display: block;
+    margin-top: 0;
+    border-radius: 16px;
+  }
+}
+
+/* â”€â”€ SOCIAL PROOF / VIDEO WALL â”€â”€ */
+.social-proof { padding: 64px 0; }
+.video-wall {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .video-wall { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .social-proof { padding: 110px 0; }
+  .video-wall {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+/* â”€â”€ TESTIMONIALS â”€â”€ */
+.testimonials-section { padding: 64px 0; }
+.testimonials-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .testimonials-section { padding: 110px 0; }
+  .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+/* â”€â”€ GUARANTEE â”€â”€ */
+.guarantee-inner {
+  flex-direction: column;
+  text-align: center;
+  padding: 48px 20px;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .guarantee-inner {
+    flex-direction: row;
+    text-align: left;
+    padding: 80px 48px;
+    gap: 40px;
+  }
+}
+
+/* â”€â”€ NEWSLETTER â”€â”€ */
+.newsletter-section { padding: 64px 0; }
+.newsletter-grid {
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .newsletter-section { padding: 100px 0; }
+  .newsletter-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+}
+
+/* â”€â”€ FOOTER â”€â”€ */
+.footer { padding: 48px 0 24px; }
+.footer-grid {
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 480px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+}
+
+.footer-bottom {
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .footer-bottom { flex-direction: row; text-align: left; }
+}
+
+/* â”€â”€ BACK TO TOP / SAVE BADGE â”€â”€ */
+.back-to-top { bottom: 20px; right: 16px; }
+
+/* ================================================================
+   SCROLL-TRIGGER ANIMATIONS  (new classes)
+   ================================================================ */
+
+/* Fade + rise â€” default */
+[data-anim] {
+  opacity: 0;
+  transition-property: opacity, transform, clip-path, filter;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.9s;
+  will-change: opacity, transform;
+}
+[data-anim].anim-in {
+  opacity: 1;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+
+/* Rise */
+[data-anim="rise"]     { transform: translateY(60px); }
+[data-anim="rise-sm"]  { transform: translateY(30px); }
+
+/* Slide sides */
+[data-anim="slide-left"]  { transform: translateX(-70px); }
+[data-anim="slide-right"] { transform: translateX(70px); }
+
+/* Zoom */
+[data-anim="zoom-in"]  { transform: scale(0.82); }
+[data-anim="zoom-out"] { transform: scale(1.14); }
+
+/* Flip */
+[data-anim="flip-up"] {
+  transform: perspective(600px) rotateX(28deg) translateY(50px);
+}
+
+/* Blur-in */
+[data-anim="blur-in"] {
+  transform: translateY(24px);
+  filter: blur(12px);
+}
+
+/* Wipe from left */
+[data-anim="wipe"] {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Stagger delay helpers */
+[data-delay="1"] { transition-delay: 0.10s; }
+[data-delay="2"] { transition-delay: 0.20s; }
+[data-delay="3"] { transition-delay: 0.30s; }
+[data-delay="4"] { transition-delay: 0.42s; }
+[data-delay="5"] { transition-delay: 0.54s; }
+[data-delay="6"] { transition-delay: 0.68s; }
+[data-delay="7"] { transition-delay: 0.84s; }
+[data-delay="8"] { transition-delay: 1.00s; }
+
+/* â”€â”€ FLOATING PARTICLES â”€â”€ */
+@keyframes floatParticle {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-90px) rotate(360deg); opacity: 0; }
+}
+
+/* â”€â”€ SECTION DIVIDER LINE DRAW â”€â”€ */
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.animated-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--orange));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.animated-divider.anim-in {
+  animation: drawLine 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* â”€â”€ COUNTER PULSE â”€â”€ */
+@keyframes counterPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.stat-num.popped { animation: counterPop 0.4s ease; }
+
+/* â”€â”€ MAGNETIC RING on hover â”€â”€ */
+@keyframes ringPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(27,94,32,0.35); }
+  70%  { box-shadow: 0 0 0 16px rgba(27,94,32,0); }
+  100% { box-shadow: 0 0 0 0 rgba(27,94,32,0); }
+}
+.ring-pulse:hover { animation: ringPulse 0.7s ease; }
+
+/* â”€â”€ CARD SHIMMER on load â”€â”€ */
+@keyframes cardShimmer {
+  0%   { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+.shimmer-once {
+  background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%);
+  background-size: 300%;
+  animation: cardShimmer 1.2s ease 0.3s both;
+}
+
+/* â”€â”€ GRADIENT TEXT WAVE â”€â”€ */
+@keyframes waveGrad {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.wave-text {
+  background: linear-gradient(270deg, var(--green), #4CAF50, var(--orange), var(--green));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: waveGrad 5s ease infinite;
+}
+
+/* â”€â”€ STAGGER CHILDREN (JS sets --i) â”€â”€ */
+.stagger-child {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease calc(var(--i, 0) * 0.12s),
+              transform 0.6s cubic-bezier(0.22,1,0.36,1) calc(var(--i, 0) * 0.12s);
+}
+.stagger-parent.anim-in .stagger-child {
+  opacity: 1;
+  transform: none;
+}
+
+/* â”€â”€ MOBILE NAV SLIDE â”€â”€ */
+.mobile-nav.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+/* â”€â”€ TOUCH SCROLL SNAP for video wall â”€â”€ */
+@media (max-width: 640px) {
+  .video-wall {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .video-wall::-webkit-scrollbar { display: none; }
+  .video-item {
+    flex: 0 0 70vw;
+    scroll-snap-align: start;
+  }
+}
+
+/* â”€â”€ TOUCH SCROLL SNAP for testimonials â”€â”€ */
+@media (max-width: 640px) {
+  .testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .testimonials-grid::-webkit-scrollbar { display: none; }
+  .testimonial-card {
+    flex: 0 0 82vw;
+    scroll-snap-align: start;
+  }
+}
+
+/* â”€â”€ BOUNCE-IN for hero badge â”€â”€ */
+@keyframes bounceIn {
+  0%   { transform: scale(0.4) translateY(-30px); opacity: 0; }
+  60%  { transform: scale(1.08) translateY(4px); opacity: 1; }
+  80%  { transform: scale(0.97); }
+  100% { transform: scale(1) translateY(0); }
+}
+.hero-badge { animation: bounceIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+
+/* â”€â”€ WORD-BY-WORD REVEAL (JS splits spans) â”€â”€ */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.split-word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.split-word-inner.revealed { transform: translateY(0); }
+
+/* â”€â”€ SCROLL PROGRESS BAR â”€â”€ */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--orange));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* â”€â”€ GLOWING CTA â”€â”€ */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(230,126,34,0.35); }
+  50%       { box-shadow: 0 4px 36px rgba(230,126,34,0.7), 0 0 60px rgba(230,126,34,0.2); }
+}
+.btn-glow { animation: glowPulse 2.2s ease-in-out infinite; }
+
+/* â”€â”€ SECTION ENTRANCE (replaces old reveal-section) â”€â”€ */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-section.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* â”€â”€ PRODUCT CARD HOVER â€” touch-safe â”€â”€ */
+@media (hover: none) {
+  .product-card { transform: none !important; }
+  .product-card:active { transform: scale(0.97) !important; }
+}
+
+/* ================================================================
+   FIXES: Email Button, Video Frame, Nav Symbols
+   ================================================================ */
+
+/* EMAIL BUTTON — always visible green border */
+.btn-email {
+  background: var(--green-mid);
+  color: #fff;
+  border: 2px solid var(--green-mid);
+  font-weight: 700;
+}
+.btn-email:hover {
+  background: var(--green-light);
+  border-color: var(--green-light);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* btn-outline fix — make it visible with dark border by default */
+.btn-outline {
+  background: transparent;
+  color: var(--dark);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+}
+.btn-outline:hover {
+  background: var(--dark);
+  color: #fff;
+}
+
+/* VIDEO ITEMS — pill/semicircle frame (rounded top arch) + crisp images */
+.video-item {
+  border-radius: 200px;  /* tall arch on top, slight on bottom */
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.video-item video,
+.video-item img {
+  transform: none;          /* remove the scale(1.30) causing blur/grain */
+  object-fit: cover;
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Ensure videos are sharp — no artificial upscaling */
+.video-wall .video-item img,
+.video-wall .video-item video {
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+  filter: none;
+}
+
+/* NAV — ensure no leftover dropdown chars cause layout issues */
+.nav-link { white-space: nowrap; }

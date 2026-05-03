@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "disabled": false,
+      "settings": {}
+    },
+    "press": {
+      "type": "press-logos",
+      "disabled": false
+    },
+    "stats": {
+      "type": "stats-counter",
+      "disabled": false
+    },
+    "best-sellers": {
+      "type": "best-sellers",
+      "disabled": false
+    },
+    "goals": {
+      "type": "goals",
+      "disabled": false,
+      "blocks": {
+        "goal1": {
+          "type": "goal",
+          "settings": {
+            "image_asset": "AdobeStock_1069908951.jpg",
+            "label": "Build Muscle",
+            "link": "/products/whey-fantastic"
+          }
+        },
+        "goal2": {
+          "type": "goal",
+          "settings": {
+            "image_asset": "AdobeStock_237225886.jpg",
+            "label": "Lose Weight",
+            "link": "/products/creatine-fantastic"
+          }
+        },
+        "goal3": {
+          "type": "goal",
+          "settings": {
+            "image_asset": "AdobeStock_530396721.jpg",
+            "label": "Stay Active",
+            "link": "/products/workout-fantastic"
+          }
+        },
+        "goal4": {
+          "type": "goal",
+          "settings": {
+            "image_asset": "SCENE_1_-_KITCHEN_WOMAN.jpg",
+            "label": "Daily Wellness",
+            "link": "/products/collagen-fantastic"
+          }
+        }
+      },
+      "block_order": [
+        "goal1",
+        "goal2",
+        "goal3",
+        "goal4"
+      ]
+    },
+    "why": {
+      "type": "why-fantastic",
+      "disabled": false
+    },
+    "video-wall": {
+      "type": "video-wall",
+      "disabled": false,
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video_asset": "video1.mp4",
+            "overlay_text": "SIMPLE."
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video_asset": "video4.mp4"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video_asset": "video2.mp4"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video_asset": "video3.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "disabled": false
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "disabled": false
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "disabled": false
+    }
+  },
+  "order": [
+    "hero",
+    "press",
+    "stats",
+    "best-sellers",
+    "goals",
+    "why",
+    "video-wall",
+    "testimonials",
+    "guarantee",
+    "newsletter"
+  ]
+}

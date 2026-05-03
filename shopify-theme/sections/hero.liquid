@@ -1,0 +1,54 @@
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    {%- if section.settings.hero_image != blank -%}
+      <img src="{{ section.settings.hero_image | image_url: width: 1600 }}" alt="{{ section.settings.hero_image.alt | default: 'Hero' }}" class="hero-img">
+    {%- else -%}
+      <img src="{{ 'Homepage_Main_Graphic.jpg' | asset_url }}" alt="Hero" class="hero-img">
+    {%- endif -%}
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal-up">
+      <span class="stars"></span>
+      <span>{{ section.settings.badge_text }}</span>
+    </div>
+    <h1 class="hero-title reveal-up delay-1 split-title">{{ section.settings.headline }}</h1>
+    <p class="hero-sub reveal-up delay-2">{{ section.settings.subheadline }}</p>
+    <div class="hero-btns reveal-up delay-3">
+      <a href="{{ section.settings.cta_url }}" class="btn btn-primary">{{ section.settings.cta_text }}</a>
+      <a href="{{ section.settings.cta2_url }}" class="btn btn-outline">{{ section.settings.cta2_text }}</a>
+    </div>
+    <div class="hero-guarantee reveal-up delay-4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b5e20" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      {{ section.settings.guarantee_text }}
+    </div>
+  </div>
+  <div class="save-badge">
+    <button class="close-save" aria-label="Close">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <span>SAVE<br>10%</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero Background Image" },
+    { "type": "text", "id": "badge_text", "label": "Badge Text", "default": "4.8/5 based on 2,500+ reviews" },
+    { "type": "textarea", "id": "headline", "label": "Headline", "default": "Clean, proven\nnutrition for real results" },
+    { "type": "textarea", "id": "subheadline", "label": "Sub-headline", "default": "Premium, grass-fed formulas. Lab-verified, fairly priced." },
+    { "type": "text", "id": "cta_text", "label": "Button 1 Text", "default": "Shop Now" },
+    { "type": "url", "id": "cta_url", "label": "Button 1 Link" },
+    { "type": "text", "id": "cta2_text", "label": "Button 2 Text", "default": "Best Sellers" },
+    { "type": "url", "id": "cta2_url", "label": "Button 2 Link" },
+    { "type": "text", "id": "guarantee_text", "label": "Guarantee Text", "default": "BACKED BY OUR 100-DAY MONEY-BACK GUARANTEE" }
+  ],
+  "presets": [{ "name": "Hero Banner" }]
+}
+{% endschema %}
